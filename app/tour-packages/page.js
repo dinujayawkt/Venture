@@ -1,209 +1,253 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
+import { Calendar, Users, MapPin, Star, Clock, DollarSign } from 'lucide-react';
 
 export default function TourPackages() {
   const packages = [
     {
       id: 1,
-      name: "Mountain Adventure",
+      name: "Tropical Paradise Escape",
+      description: "7 days of pure bliss in the Maldives with overwater villas and pristine beaches",
+      image: "https://images.unsplash.com/photo-1507525428034-b723a9ce6890?w=600&h=400&fit=crop",
+      rating: 4.9,
       duration: "7 Days",
-      price: "$1,299",
-      originalPrice: "$1,599",
-      description: "Experience the thrill of mountain climbing, hiking through pristine trails, and camping under the stars. Perfect for adventure seekers.",
-      image: "https://images.unsplash.com/photo-1464822759844-d150baec0494?w=600&h=400&fit=crop",
-      includes: ["Accommodation", "Meals", "Guide", "Equipment", "Transport"],
-      difficulty: "Moderate",
-      groupSize: "Max 12 people",
-      discount: 20
+      price: "$2,499",
+      originalPrice: "$2,999",
+      groupSize: "Max 20",
+      difficulty: "Easy",
+      includes: ["All Meals", "Water Sports", "Spa Treatment", "Airport Transfer"],
+      destinations: ["Maldives", "Male", "Maafushi"]
     },
     {
       id: 2,
-      name: "Beach Paradise",
-      duration: "5 Days",
-      price: "$999",
-      originalPrice: "$1,299",
-      description: "Relax on pristine beaches, enjoy water sports, and experience tropical paradise. Ideal for couples and families.",
-      image: "https://images.unsplash.com/photo-1507525428034-b723a9ce6890?w=600&h=400&fit=crop",
-      includes: ["Resort Stay", "All Meals", "Water Sports", "Airport Transfer"],
-      difficulty: "Easy",
-      groupSize: "Max 20 people",
-      discount: 25
+      name: "European Grand Tour",
+      description: "14 days exploring 6 European countries with guided tours and cultural experiences",
+      image: "https://images.unsplash.com/photo-1512453979798-5ea769e0a10d?w=600&h=400&fit=crop",
+      rating: 4.8,
+      duration: "14 Days",
+      price: "$4,999",
+      originalPrice: "$5,999",
+      groupSize: "Max 30",
+      difficulty: "Moderate",
+      includes: ["Hotels", "Transport", "City Tours", "Museum Entry"],
+      destinations: ["Paris", "Rome", "Barcelona", "Amsterdam", "Berlin", "Vienna"]
     },
     {
       id: 3,
-      name: "Wildlife Safari",
-      duration: "10 Days",
-      price: "$2,499",
-      originalPrice: "$2,999",
-      description: "Get up close with exotic animals in their natural habitat. Experience game drives, bush walks, and luxury lodge stays.",
+      name: "African Safari Adventure",
+      description: "10 days of wildlife viewing in Kenya and Tanzania with luxury lodges",
       image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=600&h=400&fit=crop",
-      includes: ["Lodge Accommodation", "All Meals", "Game Drives", "Park Fees", "Guide"],
-      difficulty: "Easy",
-      groupSize: "Max 8 people",
-      discount: 17
+      rating: 4.7,
+      duration: "10 Days",
+      price: "$3,799",
+      originalPrice: "$4,299",
+      groupSize: "Max 12",
+      difficulty: "Moderate",
+      includes: ["Game Drives", "Lodging", "Meals", "Guide"],
+      destinations: ["Nairobi", "Serengeti", "Ngorongoro", "Masai Mara"]
     },
     {
       id: 4,
-      name: "Cultural Heritage",
-      duration: "8 Days",
-      price: "$1,799",
-      originalPrice: "$2,199",
-      description: "Explore ancient temples, historical sites, and immerse yourself in local traditions and cuisine.",
-      image: "https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&h=400&fit=crop",
-      includes: ["Hotel Stay", "Breakfast", "Guided Tours", "Entry Fees", "Transport"],
+      name: "Asian Cultural Journey",
+      description: "12 days exploring temples, markets, and traditions across Southeast Asia",
+      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
+      rating: 4.6,
+      duration: "12 Days",
+      price: "$2,899",
+      originalPrice: "$3,399",
+      groupSize: "Max 18",
       difficulty: "Easy",
-      groupSize: "Max 15 people",
-      discount: 18
+      includes: ["Hotels", "Flights", "Tours", "Meals"],
+      destinations: ["Bangkok", "Siem Reap", "Hanoi", "Luang Prabang"]
     },
     {
       id: 5,
-      name: "Island Hopping",
-      duration: "12 Days",
-      price: "$3,299",
-      originalPrice: "$3,999",
-      description: "Discover multiple tropical islands, each with unique culture, beaches, and activities. The ultimate island adventure.",
-      image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=400&fit=crop",
-      includes: ["Island Resorts", "All Meals", "Boat Transfers", "Activities", "Guide"],
-      difficulty: "Moderate",
-      groupSize: "Max 16 people",
-      discount: 18
+      name: "Mountain Expedition",
+      description: "8 days of trekking in the Himalayas with experienced Sherpa guides",
+      image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&h=400&fit=crop",
+      rating: 4.8,
+      duration: "8 Days",
+      price: "$1,999",
+      originalPrice: "$2,499",
+      groupSize: "Max 8",
+      difficulty: "Hard",
+      includes: ["Camping Gear", "Meals", "Guide", "Permits"],
+      destinations: ["Kathmandu", "Everest Base Camp", "Namche Bazaar"]
     },
     {
       id: 6,
-      name: "Desert Explorer",
-      duration: "6 Days",
-      price: "$1,499",
-      originalPrice: "$1,899",
-      description: "Experience the magic of the desert with camel treks, stargazing, and traditional Bedouin camps.",
+      name: "Caribbean Island Hopping",
+      description: "10 days sailing through the Caribbean islands with snorkeling and beach parties",
       image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
-      includes: ["Desert Camp", "All Meals", "Camel Trek", "Stargazing", "Transport"],
-      difficulty: "Moderate",
-      groupSize: "Max 10 people",
-      discount: 21
+      rating: 4.9,
+      duration: "10 Days",
+      price: "$3,299",
+      originalPrice: "$3,799",
+      groupSize: "Max 16",
+      difficulty: "Easy",
+      includes: ["Yacht Charter", "Meals", "Snorkeling Gear", "Island Tours"],
+      destinations: ["Barbados", "St. Lucia", "Martinique", "Grenada"]
     }
   ];
 
-  const getDifficultyColor = (difficulty) => {
-    switch(difficulty) {
-      case 'Easy': return 'bg-green-100 text-green-800';
-      case 'Moderate': return 'bg-yellow-100 text-yellow-800';
-      case 'Hard': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  return (
-    <PageTransition>
-      <Navbar />
-      <div className="min-h-screen bg-gray-50">
-        {/* Page Header */}
-        <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white py-20">
-          <div className="container mx-auto px-6 text-center">
-            <h1 className="text-5xl font-bold mb-4">Tour Packages</h1>
-            <p className="text-xl max-w-2xl mx-auto">
-              Choose from our carefully curated tour packages for the perfect vacation experience
-            </p>
+  const PackageCard = ({ pkg, index }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileHover={{ scale: 1.03, y: -5 }}
+      className="bg-white rounded-2xl shadow-xl overflow-hidden group"
+    >
+      <div className="relative">
+        <img
+          src={pkg.image}
+          alt={pkg.name}
+          className="w-full h-56 object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        
+        {/* Badges */}
+        <div className="absolute top-4 left-4 flex gap-2">
+          <div className="bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-bold">
+            {pkg.difficulty}
+          </div>
+          <div className="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold">
+            {pkg.duration}
           </div>
         </div>
 
-        {/* Filter Section */}
-        <div className="container mx-auto px-6 py-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <div className="flex flex-wrap gap-4 items-center justify-between">
-              <div className="flex flex-wrap gap-2">
-                <button className="px-4 py-2 bg-yellow-400 text-black rounded-lg font-semibold">All Packages</button>
-                <button className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Adventure</button>
-                <button className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Beach</button>
-                <button className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Cultural</button>
-                <button className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">Wildlife</button>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="text-gray-600">Sort by:</span>
-                <select className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400">
-                  <option>Price: Low to High</option>
-                  <option>Price: High to Low</option>
-                  <option>Duration</option>
-                  <option>Popular</option>
-                </select>
-              </div>
-            </div>
+        {/* Rating */}
+        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+          <div className="flex items-center">
+            <Star className="w-4 h-4 text-yellow-500 fill-current mr-1" />
+            <span className="text-sm font-semibold">{pkg.rating}</span>
           </div>
         </div>
 
-        {/* Packages Grid */}
-        <div className="container mx-auto px-6 pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {packages.map((tourPackage) => (
-              <div key={tourPackage.id} className="bg-white rounded-lg shadow-lg overflow-hidden group hover:shadow-xl transition-all duration-300">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={tourPackage.image}
-                    alt={tourPackage.name}
-                    className="w-full h-56 object-cover transform group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full font-semibold">
-                    {tourPackage.discount}% OFF
-                  </div>
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
-                    <span className="text-sm font-semibold text-gray-800">{tourPackage.duration}</span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-2xl font-bold text-gray-800">{tourPackage.name}</h3>
-                    <span className={`px-2 py-1 rounded-full text-xs font-semibold ${getDifficultyColor(tourPackage.difficulty)}`}>
-                      {tourPackage.difficulty}
-                    </span>
-                  </div>
-                  <p className="text-gray-600 mb-4">{tourPackage.description}</p>
-                  
-                  <div className="mb-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <div>
-                        <span className="text-3xl font-bold text-yellow-500">{tourPackage.price}</span>
-                        <span className="text-gray-500 line-through ml-2">{tourPackage.originalPrice}</span>
-                      </div>
-                      <span className="text-gray-500 text-sm">per person</span>
-                    </div>
-                  </div>
+        {/* Discount Badge */}
+        {pkg.originalPrice && (
+          <div className="absolute bottom-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+            {Math.round((1 - parseFloat(pkg.price.replace('$', '')) / parseFloat(pkg.originalPrice.replace('$', ''))) * 100)}% OFF
+          </div>
+        )}
+      </div>
 
-                  <div className="mb-4">
-                    <p className="text-sm text-gray-600 mb-2">Includes:</p>
-                    <div className="flex flex-wrap gap-1">
-                      {tourPackage.includes.slice(0, 3).map((item, index) => (
-                        <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                          {item}
-                        </span>
-                      ))}
-                      {tourPackage.includes.length > 3 && (
-                        <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                          +{tourPackage.includes.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+      <div className="p-6">
+        <h3 className="text-2xl font-bold text-gray-800 mb-2">{pkg.name}</h3>
+        <p className="text-gray-600 mb-4">{pkg.description}</p>
 
-                  <div className="mb-4 text-sm text-gray-600">
-                    <span className="font-semibold">Group Size:</span> {tourPackage.groupSize}
-                  </div>
+        {/* Destinations */}
+        <div className="mb-4">
+          <div className="flex flex-wrap gap-2">
+            {pkg.destinations.map((dest, idx) => (
+              <span key={idx} className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">
+                {dest}
+              </span>
+            ))}
+          </div>
+        </div>
 
-                  <Link 
-                    href={`/tour-packages/${tourPackage.id}`}
-                    className="block w-full bg-yellow-400 text-black font-semibold py-3 rounded-lg hover:bg-yellow-500 transition-colors text-center"
-                  >
-                    View Details
-                  </Link>
-                </div>
+        {/* Includes */}
+        <div className="mb-4">
+          <h4 className="text-sm font-semibold text-gray-700 mb-2">Includes:</h4>
+          <div className="grid grid-cols-2 gap-2">
+            {pkg.includes.map((item, idx) => (
+              <div key={idx} className="flex items-center text-sm text-gray-600">
+                <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                {item}
               </div>
             ))}
           </div>
         </div>
+
+        {/* Details */}
+        <div className="grid grid-cols-2 gap-4 mb-4">
+          <div className="flex items-center text-sm text-gray-600">
+            <Users className="w-4 h-4 mr-2" />
+            {pkg.groupSize}
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <MapPin className="w-4 h-4 mr-2" />
+            {pkg.destinations.length} Destinations
+          </div>
+        </div>
+
+        {/* Price */}
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <div className="flex items-baseline">
+              <span className="text-3xl font-bold text-yellow-500">{pkg.price}</span>
+              {pkg.originalPrice && (
+                <span className="text-gray-500 line-through ml-2 text-sm">{pkg.originalPrice}</span>
+              )}
+            </div>
+            <span className="text-gray-500 text-sm">per person</span>
+          </div>
+        </div>
+
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold py-3 rounded-lg hover:from-yellow-500 hover:to-orange-600 transition-all"
+        >
+          Book This Package
+        </motion.button>
       </div>
-      <Footer />
-    </PageTransition>
+    </motion.div>
+  );
+
+  return (
+    <>
+      <Navbar />
+      <PageTransition>
+        <div className="min-h-screen bg-gray-50">
+          {/* Hero Section */}
+          <div className="relative h-96 bg-cover bg-center" 
+               style={{ backgroundImage: "url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=600&fit=crop')" }}>
+            <div className="absolute inset-0 bg-black/50"></div>
+            <div className="relative z-10 h-full flex items-center justify-center text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+                  Tour Packages
+                </h1>
+                <p className="text-xl text-white/90 max-w-2xl mx-auto">
+                  All-inclusive travel packages designed for unforgettable experiences
+                </p>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Packages Grid */}
+          <div className="container mx-auto px-6 py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl font-bold text-gray-800 mb-4">
+                Featured Packages
+              </h2>
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Carefully curated packages that offer the best value and experiences
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {packages.map((pkg, index) => (
+                <PackageCard key={pkg.id} pkg={pkg} index={index} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </PageTransition>
+    </>
   );
 }

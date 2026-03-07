@@ -19,24 +19,18 @@ export default function CallToAction() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 relative overflow-hidden">
-      {/* Animated Background Elements */}
+    <section className="py-20 relative overflow-hidden">
+      {/* Adventure Background */}
       <div className="absolute inset-0">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-10 left-10 w-20 h-20 bg-white/10 rounded-full"
-        />
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-10 right-10 w-32 h-32 bg-white/10 rounded-full"
-        />
-        <motion.div
-          animate={{ y: [0, -20, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full"
-        />
+        <div className="w-full h-full bg-cover bg-center bg-no-repeat" 
+             style={{
+               backgroundImage: "url('https://images.unsplash.com/photo-1500534317090-2d5d41f7b0e7?w=1920&h=1080&fit=crop')",
+               backgroundSize: 'cover',
+               backgroundPosition: 'center',
+               backgroundRepeat: 'no-repeat'
+             }}>
+          <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/90 via-orange-500/90 to-red-500/90"></div>
+        </div>
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
@@ -110,16 +104,16 @@ export default function CallToAction() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -5 }}
-                    className="relative overflow-hidden rounded-lg cursor-pointer group"
+                    className="relative overflow-hidden rounded-lg cursor-pointer"
                   >
                     <img
                       src={dest.image}
                       alt={dest.name}
                       className="w-full h-32 object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    <div className="absolute bottom-2 left-2 text-white font-semibold">
-                      {dest.name}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity"></div>
+                    <div className="absolute bottom-2 left-2 text-white">
+                      <div className="text-sm font-bold">{dest.name}</div>
                     </div>
                   </motion.div>
                 ))}

@@ -1,255 +1,258 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Instagram, Facebook, Twitter } from 'lucide-react';
 import PageTransition from '@/components/PageTransition';
+import { Mail, Phone, MapPin, Clock, Send, MessageCircle } from 'lucide-react';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: ''
-  });
+  const contactInfo = [
+    {
+      icon: Mail,
+      title: "Email Us",
+      value: "info@wildnature.com",
+      description: "We'll respond within 24 hours"
+    },
+    {
+      icon: Phone,
+      title: "Call Us",
+      value: "+1 (555) 123-4567",
+      description: "Mon-Fri 9AM-6PM EST"
+    },
+    {
+      icon: MapPin,
+      title: "Visit Us",
+      value: "123 Adventure St, Nature City, NC 12345",
+      description: "Office hours: Mon-Fri 9AM-5PM"
+    },
+    {
+      icon: Clock,
+      title: "Support Hours",
+      value: "24/7 Emergency Support",
+      description: "Always available for urgent matters"
+    }
+  ];
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // In a real app, this would send the form data to a server
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
-  };
+  const offices = [
+    {
+      city: "New York",
+      address: "123 Broadway, New York, NY 10001",
+      phone: "+1 (212) 555-0123",
+      email: "newyork@wildnature.com"
+    },
+    {
+      city: "London",
+      address: "456 Oxford Street, London, UK W1C 1AP",
+      phone: "+44 20 7123 4567",
+      email: "london@wildnature.com"
+    },
+    {
+      city: "Tokyo",
+      address: "789 Shibuya, Tokyo, Japan 150-0002",
+      phone: "+81 3-1234-5678",
+      email: "tokyo@wildnature.com"
+    },
+    {
+      city: "Sydney",
+      address: "321 George Street, Sydney, NSW 2000",
+      phone: "+61 2 9876 5432",
+      email: "sydney@wildnature.com"
+    }
+  ];
 
   return (
-    <PageTransition>
+    <>
       <Navbar />
-      <div className="min-h-screen bg-gray-50">
-        {/* Page Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
-          <div className="container mx-auto px-6 text-center">
-            <h1 className="text-5xl font-bold mb-4">Contact Us</h1>
-            <p className="text-xl max-w-2xl mx-auto">
-              Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-            </p>
+      <PageTransition>
+        <div className="min-h-screen bg-gray-50">
+          {/* Hero Section */}
+          <div className="relative h-96 bg-cover bg-center" 
+               style={{ backgroundImage: "url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&h=600&fit=crop')" }}>
+            <div className="absolute inset-0 bg-black/50"></div>
+            <div className="relative z-10 h-full flex items-center justify-center text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+                  Get in Touch
+                </h1>
+                <p className="text-xl text-white/90 max-w-2xl mx-auto">
+                  We're here to help you plan your perfect adventure
+                </p>
+              </motion.div>
+            </div>
           </div>
-        </div>
 
-        <div className="container mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">Send us a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-gray-700 font-semibold mb-2">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"
-                      placeholder="John Doe"
-                    />
+          {/* Contact Info Section */}
+          <div className="container mx-auto px-6 py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20"
+            >
+              {contactInfo.map((info, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all text-center"
+                >
+                  <info.icon className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2">{info.title}</h3>
+                  <p className="text-gray-600 mb-1">{info.value}</p>
+                  <p className="text-sm text-gray-500">{info.description}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Contact Form and Map */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+              {/* Contact Form */}
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="bg-white p-8 rounded-2xl shadow-xl"
+              >
+                <h2 className="text-3xl font-bold text-gray-800 mb-6">Send us a Message</h2>
+                <form className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        First Name
+                      </label>
+                      <input
+                        type="text"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                        placeholder="John"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Last Name
+                      </label>
+                      <input
+                        type="text"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                        placeholder="Doe"
+                      />
+                    </div>
                   </div>
+
                   <div>
-                    <label htmlFor="email" className="block text-gray-700 font-semibold mb-2">
-                      Email Address *
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Email
                     </label>
                     <input
                       type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
                       placeholder="john@example.com"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label htmlFor="phone" className="block text-gray-700 font-semibold mb-2">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"
-                    placeholder="+1 (555) 123-4567"
-                  />
-                </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Subject
+                    </label>
+                    <select className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                      <option>General Inquiry</option>
+                      <option>Booking Question</option>
+                      <option>Technical Support</option>
+                      <option>Partnership</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
 
-                <div>
-                  <label htmlFor="subject" className="block text-gray-700 font-semibold mb-2">
-                    Subject *
-                  </label>
-                  <select
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      rows="4"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+                      placeholder="Tell us about your travel plans..."
+                    ></textarea>
+                  </div>
+
+                  <motion.button
+                    type="submit"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold py-3 rounded-lg hover:from-yellow-500 hover:to-orange-600 transition-all flex items-center justify-center"
                   >
-                    <option value="">Select a subject</option>
-                    <option value="booking">Booking Inquiry</option>
-                    <option value="general">General Question</option>
-                    <option value="support">Customer Support</option>
-                    <option value="partnership">Partnership Opportunity</option>
-                    <option value="feedback">Feedback</option>
-                  </select>
-                </div>
+                    <Send className="w-5 h-5 mr-2" />
+                    Send Message
+                  </motion.button>
+                </form>
+              </motion.div>
 
-                <div>
-                  <label htmlFor="message" className="block text-gray-700 font-semibold mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-yellow-400"
-                    placeholder="Tell us how we can help you..."
-                  ></textarea>
+              {/* Map */}
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="bg-white p-8 rounded-2xl shadow-xl"
+              >
+                <h2 className="text-3xl font-bold text-gray-800 mb-6">Find Us</h2>
+                <div className="relative h-96 bg-gray-200 rounded-lg overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop"
+                    alt="Map"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <p className="text-lg font-semibold">Wild Nature Headquarters</p>
+                    <p className="text-sm">123 Adventure St, Nature City, NC 12345</p>
+                  </div>
                 </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-yellow-400 text-black font-bold py-3 rounded-lg hover:bg-yellow-500 transition-colors flex items-center justify-center"
-                >
-                  <Send className="w-5 h-5 mr-2" />
-                  Send Message
-                </button>
-              </form>
+              </motion.div>
             </div>
 
-            {/* Contact Information */}
-            <div className="space-y-8">
-              {/* Contact Details */}
-              <div className="bg-white p-8 rounded-lg shadow-lg">
-                <h2 className="text-3xl font-bold text-gray-800 mb-6">Get in Touch</h2>
-                <div className="space-y-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-yellow-400 p-3 rounded-full">
-                      <Mail className="w-6 h-6 text-black" />
+            {/* Global Offices */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              <h2 className="text-3xl font-bold text-gray-800 text-center mb-12">Our Offices Worldwide</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {offices.map((office, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    className="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all"
+                  >
+                    <h3 className="text-xl font-bold text-gray-800 mb-4">{office.city}</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-start">
+                        <MapPin className="w-4 h-4 text-yellow-500 mr-2 mt-1 flex-shrink-0" />
+                        <p className="text-sm text-gray-600">{office.address}</p>
+                      </div>
+                      <div className="flex items-center">
+                        <Phone className="w-4 h-4 text-yellow-500 mr-2 flex-shrink-0" />
+                        <p className="text-sm text-gray-600">{office.phone}</p>
+                      </div>
+                      <div className="flex items-center">
+                        <Mail className="w-4 h-4 text-yellow-500 mr-2 flex-shrink-0" />
+                        <p className="text-sm text-gray-600">{office.email}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 mb-1">Email</h3>
-                      <p className="text-gray-600">info@wildnature.com</p>
-                      <p className="text-gray-600">support@wildnature.com</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-yellow-400 p-3 rounded-full">
-                      <Phone className="w-6 h-6 text-black" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 mb-1">Phone</h3>
-                      <p className="text-gray-600">+1 (555) 123-4567</p>
-                      <p className="text-gray-600">+1 (555) 765-4321</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-4">
-                    <div className="bg-yellow-400 p-3 rounded-full">
-                      <MapPin className="w-6 h-6 text-black" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-800 mb-1">Address</h3>
-                      <p className="text-gray-600">123 Adventure Street</p>
-                      <p className="text-gray-600">New York, NY 10001</p>
-                      <p className="text-gray-600">United States</p>
-                    </div>
-                  </div>
-                </div>
+                  </motion.div>
+                ))}
               </div>
-
-              {/* Business Hours */}
-              <div className="bg-white p-8 rounded-lg shadow-lg">
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">Business Hours</h2>
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Monday - Friday</span>
-                    <span className="font-semibold">9:00 AM - 6:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Saturday</span>
-                    <span className="font-semibold">10:00 AM - 4:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-600">Sunday</span>
-                    <span className="font-semibold">Closed</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Social Media */}
-              <div className="bg-white p-8 rounded-lg shadow-lg">
-                <h2 className="text-2xl font-bold text-gray-800 mb-4">Follow Us</h2>
-                <p className="text-gray-600 mb-6">
-                  Stay connected with us on social media for the latest updates, travel tips, and exclusive offers.
-                </p>
-                <div className="flex space-x-4">
-                  <a href="#" className="bg-gray-100 p-3 rounded-full hover:bg-yellow-400 transition-colors">
-                    <Instagram className="w-6 h-6 text-gray-700 hover:text-black" />
-                  </a>
-                  <a href="#" className="bg-gray-100 p-3 rounded-full hover:bg-yellow-400 transition-colors">
-                    <Facebook className="w-6 h-6 text-gray-700 hover:text-black" />
-                  </a>
-                  <a href="#" className="bg-gray-100 p-3 rounded-full hover:bg-yellow-400 transition-colors">
-                    <Twitter className="w-6 h-6 text-gray-700 hover:text-black" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Map Section */}
-          <div className="mt-16">
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-              <h2 className="text-3xl font-bold text-gray-800 mb-6">Find Us on the Map</h2>
-              <div className="bg-gray-100 rounded-lg h-96 flex items-center justify-center">
-                <div className="text-center">
-                  <MapPin className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">Interactive Map</p>
-                  <p className="text-gray-400 text-sm mt-2">
-                    In a real application, Google Maps would be embedded here
-                  </p>
-                </div>
-              </div>
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
-      <Footer />
-    </PageTransition>
+      </PageTransition>
+    </>
   );
 }

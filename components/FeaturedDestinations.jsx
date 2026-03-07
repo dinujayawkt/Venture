@@ -1,115 +1,50 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MapPin, Users, Star, TrendingUp } from 'lucide-react';
+import { MapPin, Users, Star, TrendingUp, Award, Shield } from 'lucide-react';
 
 export default function FeaturedDestinations() {
   const stats = [
-    { 
-      icon: MapPin, 
-      label: 'Destinations', 
-      value: '150+', 
-      color: 'text-black',
-      description: 'Handpicked locations worldwide'
+    { icon: MapPin, value: "150+", label: "Destinations", desc: "Amazing places to explore" },
+    { icon: Users, value: "50K+", label: "Happy Travelers", desc: "Satisfied customers worldwide" },
+    { icon: Star, value: "4.9/5", label: "Average Rating", desc: "Excellence in service" },
+    { icon: TrendingUp, value: "25%", label: "Growth Rate", desc: "Growing every year" }
+  ];
+
+  const travelAreas = [
+    {
+      name: "Tropical Paradise",
+      description: "Crystal clear waters and pristine beaches",
+      highlights: ["Beach Activities", "Water Sports", "Island Hopping"]
     },
-    { 
-      icon: Users, 
-      label: 'Happy Travelers', 
-      value: '50K+', 
-      color: 'text-black',
-      description: 'Satisfied customers globally'
+    {
+      name: "Mountain Adventures",
+      description: "Breathtaking peaks and hiking trails",
+      highlights: ["Trekking", "Wildlife", "Photography"]
     },
-    { 
-      icon: Star, 
-      label: 'Average Rating', 
-      value: '4.9/5', 
-      color: 'text-black',
-      description: 'Excellence in service'
+    {
+      name: "Cultural Heritage",
+      description: "Ancient cities and historical sites",
+      highlights: ["Museums", "Architecture", "Local Culture"]
     },
-    { 
-      icon: TrendingUp, 
-      label: 'Growth Rate', 
-      value: '95%', 
-      color: 'text-black',
-      description: 'Year-over-year growth'
+    {
+      name: "Urban Exploration",
+      description: "Modern cities and vibrant nightlife",
+      highlights: ["Shopping", "Dining", "Entertainment"]
     }
   ];
 
-  const popularAreas = [
-    {
-      name: "Swiss Alps Region",
-      visitors: "2.5M yearly",
-      image: "https://images.unsplash.com/photo-1529498810044-5ee4c8b9b41a?w=400&h=300&fit=crop",
-      highlights: ["Mountain Hiking", "Skiing", "Lake Cruises"],
-      description: "Experience breathtaking mountain views and pristine alpine lakes"
-    },
-    {
-      name: "Maldives Paradise",
-      visitors: "1.8M yearly", 
-      image: "https://images.unsplash.com/photo-1514282401047-d79a71e5e3a1?w=400&h=300&fit=crop",
-      highlights: ["Beach Relaxation", "Scuba Diving", "Water Sports"],
-      description: "Crystal clear waters and luxury overwater bungalows"
-    },
-    {
-      name: "Amazon Basin",
-      visitors: "3.2M yearly",
-      image: "https://images.unsplash.com/photo-1540206395-68808572332f?w=400&h=300&fit=crop",
-      highlights: ["Wildlife Safari", "Jungle Trekking", "River Cruises"],
-      description: "World's largest tropical rainforest with incredible biodiversity"
-    }
+  const companies = [
+    { name: "TravelPro", logo: "TP" },
+    { name: "AdventureCo", logo: "AC" },
+    { name: "ExploreMore", logo: "EM" },
+    { name: "Wanderlust", logo: "WL" },
+    { name: "NatureTrips", logo: "NT" }
   ];
-
-  const TravelAreaCard = ({ area, index }) => (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0, x: 50 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
-      whileHover={{ scale: 1.05 }}
-      className="group relative cursor-pointer bg-white rounded-xl shadow-xl overflow-hidden"
-    >
-      {/* Aura Effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      
-      <div className="relative overflow-hidden h-48">
-        <img
-          src={area.image}
-          alt={area.name}
-          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-        <div className="absolute bottom-4 left-4 text-white">
-          <div className="text-lg font-bold">{area.name}</div>
-          <div className="text-sm opacity-90">{area.visitors}</div>
-          <div className="text-xs opacity-80 mt-1">{area.description}</div>
-        </div>
-      </div>
-      <div className="p-6">
-        <div className="flex flex-wrap gap-2">
-          {area.highlights.map((highlight, idx) => (
-            <span key={idx} className="text-xs bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">
-              {highlight}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  );
 
   return (
-    <section id="featured-destinations" className="py-20 relative overflow-hidden min-h-screen">
-      {/* Beach Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="w-full h-full bg-cover bg-center bg-no-repeat" 
-             style={{
-               backgroundImage: "url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1920&h=1080&fit=crop')",
-               backgroundSize: 'cover',
-               backgroundPosition: 'center',
-               backgroundRepeat: 'no-repeat',
-               minHeight: '100vh'
-             }}>
-        </div>
-      </div>
+    <section id="featured-destinations" className="py-20 relative overflow-hidden bg-white">
+      {/* No Background - White Section */}
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Stats Section */}
@@ -122,82 +57,115 @@ export default function FeaturedDestinations() {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
             Why Choose Wild Nature
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
-            We're not just a travel company - we're your gateway to unforgettable experiences. 
-            With years of expertise in creating memorable journeys, we've established ourselves as 
-            the trusted partner for travelers seeking authentic adventures around the globe. 
-            Our commitment to excellence, sustainability, and customer satisfaction sets us apart 
-            in the competitive travel industry. Every journey with us is carefully crafted to 
-            ensure you experience the world in its most authentic and beautiful form.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            With over 15 years of experience in sustainable tourism, we've perfected the art of creating 
+            unforgettable adventures while preserving our planet's natural beauty. Our expert team of 
+            naturalists and local guides ensure every journey is both educational and transformative. 
+            We partner with local communities to provide authentic experiences that support conservation 
+            efforts and cultural preservation. From pristine beaches to majestic mountains, every destination 
+            is carefully selected to minimize environmental impact while maximizing your connection with nature.
           </p>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-            {stats.map((stat, index) => (
+        </motion.div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          {stats.map((stat, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ scale: 1.05, y: -5 }}
+              className="text-center p-6 bg-gray-50 rounded-xl shadow-lg hover:shadow-2xl transition-all"
+            >
+              <stat.icon className="w-12 h-12 text-black mx-auto mb-4" />
+              <div className="text-3xl font-bold text-gray-800 mb-2">{stat.value}</div>
+              <div className="text-lg font-semibold text-gray-700 mb-2">{stat.label}</div>
+              <div className="text-sm text-gray-600">{stat.desc}</div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Popular Travel Areas */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-20"
+        >
+          <h3 className="text-3xl font-bold text-gray-800 text-center mb-12">
+            Most Popular Travel Areas
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {travelAreas.map((area, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 0 30px rgba(251, 191, 36, 0.5)"
+                }}
+                className="relative bg-gradient-to-br from-yellow-50 to-orange-50 p-6 rounded-xl cursor-pointer overflow-hidden group"
               >
-                <stat.icon className={`w-8 h-8 ${stat.color} mx-auto mb-3`} />
-                <div className="text-2xl font-bold text-gray-800">{stat.value}</div>
-                <div className="text-sm text-gray-600 font-semibold mb-1">{stat.label}</div>
-                <div className="text-xs text-gray-500">{stat.description}</div>
+                {/* Aura Effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-yellow-200 to-orange-200 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                
+                <div className="relative z-10">
+                  <h4 className="text-xl font-bold text-gray-800 mb-3">{area.name}</h4>
+                  <p className="text-gray-600 mb-4 text-sm">{area.description}</p>
+                  <div className="space-y-2">
+                    {area.highlights.map((highlight, idx) => (
+                      <div key={idx} className="flex items-center text-sm text-gray-700">
+                        <div className="w-2 h-2 bg-yellow-400 rounded-full mr-2"></div>
+                        {highlight}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
-        {/* Popular Areas Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">
-            Most Popular Travel Areas
-          </h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {popularAreas.map((area, index) => (
-              <TravelAreaCard key={index} area={area} index={index} />
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Client Showcase */}
+        {/* Trusted Companies */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-20"
+          className="text-center"
         >
-          <h3 className="text-2xl font-bold text-center text-gray-800 mb-8">
+          <h3 className="text-3xl font-bold text-gray-800 mb-6">
             Trusted by Leading Travel Companies
           </h3>
-          <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-            We've built strong partnerships with the world's most reputable travel companies, 
-            ensuring our customers receive the best service and value. These industry leaders 
-            trust us to deliver exceptional experiences to their clients.
+          <p className="text-gray-600 max-w-2xl mx-auto mb-12">
+            We partner with the world's most respected travel companies to bring you the best experiences. 
+            Our trusted network ensures quality service and unforgettable adventures across the globe.
           </p>
           
+          {/* Floating Logos */}
           <div className="flex flex-wrap justify-center items-center gap-8">
-            {['EXPEDIA', 'BOOKING.COM', 'AIRBNB', 'TRIPADVISOR', 'KAYAK'].map((company, index) => (
+            {companies.map((company, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                animate={{ y: [0, -10, 0] }}
-                transition={{ 
-                  duration: 2, 
-                  delay: index * 0.2,
-                  repeat: Infinity,
-                  repeatType: "reverse"
+                animate={{
+                  y: [0, -10, 0]
                 }}
-                className="text-2xl font-bold text-gray-400 hover:text-gray-600 transition-colors"
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  delay: index * 0.2,
+                  ease: "easeInOut"
+                }}
+                className="bg-white px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-shadow"
               >
-                {company}
+                <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold">
+                  {company.logo}
+                </div>
+                <div className="text-sm text-gray-600 mt-2">{company.name}</div>
               </motion.div>
             ))}
           </div>

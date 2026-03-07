@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Wild Nature - Tourism Website",
-  description: "Explore the world's most beautiful travel destinations and tour packages",
+  title: "Wild Nature - Adventure Tourism",
+  description: "Experience the world's most beautiful destinations with Wild Nature. Sustainable tourism, adventure packages, and unforgettable experiences.",
 };
 
 export default function RootLayout({ children }) {

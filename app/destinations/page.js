@@ -1,185 +1,199 @@
 'use client';
 
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
+import Navbar from '@/components/Navbar';
 import PageTransition from '@/components/PageTransition';
+import { MapPin, Star, Clock, Users, DollarSign } from 'lucide-react';
 
 export default function Destinations() {
   const destinations = [
     {
       id: 1,
-      name: "Swiss Alps",
-      country: "Switzerland",
-      description: "Experience the majestic beauty of the Swiss Alps with breathtaking mountain views, pristine lakes, and charming alpine villages. Perfect for hiking, skiing, and nature photography.",
-      image: "https://images.unsplash.com/photo-1529498810044-5ee4c8b9b41a?w=600&h=400&fit=crop",
-      highlights: ["Mountain Hiking", "Skiing", "Lake Cruises", "Alpine Villages"],
-      bestTime: "June to September"
+      name: "Bali, Indonesia",
+      description: "Tropical paradise with pristine beaches, ancient temples, and vibrant culture",
+      image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=600&h=400&fit=crop",
+      rating: 4.9,
+      duration: "7 Days",
+      price: "$1,299",
+      groupSize: "Max 15",
+      highlights: ["Beach Activities", "Temple Tours", "Cultural Experiences"]
     },
     {
       id: 2,
-      name: "Maldives Beach",
-      country: "Maldives",
-      description: "Discover paradise on earth with crystal clear turquoise waters, pristine white sandy beaches, and luxurious overwater bungalows. Ideal for diving, snorkeling, and relaxation.",
-      image: "https://images.unsplash.com/photo-1514282401047-d79a71e5e3a1?w=600&h=400&fit=crop",
-      highlights: ["Beach Relaxation", "Scuba Diving", "Water Sports", "Sunset Views"],
-      bestTime: "November to April"
+      name: "Swiss Alps, Switzerland",
+      description: "Majestic mountain peaks, world-class skiing, and charming alpine villages",
+      image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
+      rating: 4.8,
+      duration: "10 Days",
+      price: "$2,499",
+      groupSize: "Max 12",
+      highlights: ["Mountain Hiking", "Skiing", "Scenic Train Rides"]
     },
     {
       id: 3,
-      name: "Amazon Rainforest",
-      country: "Brazil",
-      description: "Explore the world's largest tropical rainforest, home to incredible biodiversity. Experience wildlife encounters, jungle treks, and learn about indigenous cultures.",
-      image: "https://images.unsplash.com/photo-1540206395-68808572332f?w=600&h=400&fit=crop",
-      highlights: ["Wildlife Safari", "Jungle Trekking", "River Cruises", "Indigenous Culture"],
-      bestTime: "May to October"
+      name: "Santorini, Greece",
+      description: "Stunning sunsets, white-washed buildings, and crystal-clear Mediterranean waters",
+      image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&h=400&fit=crop",
+      rating: 4.9,
+      duration: "5 Days",
+      price: "$1,599",
+      groupSize: "Max 20",
+      highlights: ["Sunset Views", "Wine Tasting", "Island Hopping"]
     },
     {
       id: 4,
-      name: "Santorini",
-      country: "Greece",
-      description: "Fall in love with the stunning sunsets, white-washed buildings, and blue-domed churches of this iconic Greek island. Perfect for romantic getaways and photography.",
-      image: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&h=400&fit=crop",
-      highlights: ["Sunset Views", "Wine Tasting", "Beach Clubs", "Historical Sites"],
-      bestTime: "April to November"
+      name: "Kyoto, Japan",
+      description: "Ancient temples, traditional gardens, and the beauty of Japanese culture",
+      image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&h=400&fit=crop",
+      rating: 4.7,
+      duration: "8 Days",
+      price: "$2,199",
+      groupSize: "Max 10",
+      highlights: ["Temple Visits", "Cherry Blossoms", "Traditional Arts"]
     },
     {
       id: 5,
-      name: "Grand Canyon",
-      country: "USA",
-      description: "Marvel at one of the world's natural wonders with its massive gorge carved by the Colorado River. Experience hiking, helicopter tours, and stargazing.",
-      image: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&h=400&fit=crop",
-      highlights: ["Hiking Trails", "Helicopter Tours", "Sunset Points", "Stargazing"],
-      bestTime: "March to May, September to November"
+      name: "Dubai, UAE",
+      description: "Modern marvels, luxury shopping, and desert adventures in the Arabian Gulf",
+      image: "https://images.unsplash.com/photo-1512453979798-5ea769e0a10d?w=600&h=400&fit=crop",
+      rating: 4.6,
+      duration: "6 Days",
+      price: "$1,899",
+      groupSize: "Max 25",
+      highlights: ["Desert Safari", "Shopping", "Burj Khalifa"]
     },
     {
       id: 6,
-      name: "Bali",
-      country: "Indonesia",
-      description: "Discover the Island of Gods with its rich culture, ancient temples, terraced rice paddies, and beautiful beaches. A perfect blend of adventure and spirituality.",
-      image: "https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=600&h=400&fit=crop",
-      highlights: ["Temple Tours", "Rice Terraces", "Surfing", "Yoga Retreats"],
-      bestTime: "April to October"
-    },
-    {
-      id: 7,
-      name: "Iceland",
-      country: "Iceland",
-      description: "Experience the land of fire and ice with glaciers, volcanoes, hot springs, and the Northern Lights. Perfect for adventure seekers and nature photographers.",
+      name: "New Zealand",
+      description: "Breathtaking landscapes, adventure sports, and Maori cultural experiences",
       image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop",
-      highlights: ["Northern Lights", "Glacier Tours", "Hot Springs", "Waterfalls"],
-      bestTime: "September to April for Northern Lights"
-    },
-    {
-      id: 8,
-      name: "Dubai",
-      country: "UAE",
-      description: "Experience luxury and innovation in this modern desert oasis. Enjoy world-class shopping, architecture, dining, and desert adventures.",
-      image: "https://images.unsplash.com/photo-1512453979798-5ea769e0a10d?w=600&h=400&fit=crop",
-      highlights: ["Shopping", "Desert Safari", "Burj Khalifa", "Luxury Dining"],
-      bestTime: "November to March"
+      rating: 4.9,
+      duration: "14 Days",
+      price: "$3,299",
+      groupSize: "Max 8",
+      highlights: ["Hobbiton Tour", "Bungee Jumping", "Milford Sound"]
     }
   ];
 
   const DestinationCard = ({ destination, index }) => (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ y: -10, scale: 1.03 }}
-      className="group cursor-pointer bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500"
+      whileHover={{ scale: 1.05, y: -10 }}
+      className="bg-white rounded-2xl shadow-xl overflow-hidden cursor-pointer group"
     >
-      <div className="relative overflow-hidden h-48">
+      <div className="relative h-56 overflow-hidden">
         <img
           src={destination.image}
           alt={destination.name}
           className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
         
-        {/* Country Badge */}
-        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
-          <span className="text-sm font-semibold text-gray-800">{destination.country}</span>
-        </div>
-
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-          <div className="text-white">
-            <div className="text-lg font-bold mb-1">{destination.name}</div>
-            <div className="text-sm opacity-90">Click to explore</div>
+        {/* Rating Badge */}
+        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+          <div className="flex items-center">
+            <Star className="w-4 h-4 text-yellow-500 fill-current mr-1" />
+            <span className="text-sm font-semibold">{destination.rating}</span>
           </div>
         </div>
-      </div>
-      
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-800 mb-2">{destination.name}</h3>
-        <p className="text-gray-600 mb-4 text-sm line-clamp-3">{destination.description}</p>
-        
-        <div className="mb-4">
-          <p className="text-sm text-gray-500 mb-1">Best Time to Visit:</p>
-          <p className="text-sm font-semibold text-yellow-500">{destination.bestTime}</p>
+
+        {/* Duration Badge */}
+        <div className="absolute top-4 left-4 bg-yellow-400 text-gray-900 px-3 py-1 rounded-full">
+          <span className="text-sm font-bold">{destination.duration}</span>
         </div>
-        
+      </div>
+
+      <div className="p-6">
+        <h3 className="text-2xl font-bold text-gray-800 mb-2">{destination.name}</h3>
+        <p className="text-gray-600 mb-4">{destination.description}</p>
+
+        {/* Highlights */}
         <div className="flex flex-wrap gap-2 mb-4">
-          {destination.highlights.slice(0, 2).map((highlight, idx) => (
-            <span key={idx} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+          {destination.highlights.map((highlight, idx) => (
+            <span key={idx} className="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">
               {highlight}
             </span>
           ))}
-          {destination.highlights.length > 2 && (
-            <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-              +{destination.highlights.length - 2} more
-            </span>
-          )}
         </div>
-        
-        <Link 
-          href={`/destinations/${destination.id}`}
-          className="block w-full bg-yellow-400 text-black font-semibold py-2 rounded-lg hover:bg-yellow-500 transition-colors text-center"
+
+        {/* Details */}
+        <div className="grid grid-cols-3 gap-3 mb-4">
+          <div className="flex items-center text-sm text-gray-600">
+            <Users className="w-4 h-4 mr-1" />
+            {destination.groupSize}
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <Clock className="w-4 h-4 mr-1" />
+            {destination.duration}
+          </div>
+          <div className="flex items-center text-sm text-gray-600">
+            <DollarSign className="w-4 h-4 mr-1" />
+            {destination.price}
+          </div>
+        </div>
+
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold py-3 rounded-lg hover:from-yellow-500 hover:to-orange-600 transition-all"
         >
-          View Details
-        </Link>
+          Explore Destination
+        </motion.button>
       </div>
     </motion.div>
   );
 
   return (
-    <PageTransition>
+    <>
       <Navbar />
-      <div className="min-h-screen bg-gray-50">
-        {/* Page Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
-          <div className="container mx-auto px-6 text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-5xl font-bold mb-4"
-            >
-              Popular Destinations
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl max-w-2xl mx-auto"
-            >
-              Explore our handpicked selection of the world's most beautiful and exciting travel destinations
-            </motion.p>
+      <PageTransition>
+        <div className="min-h-screen bg-gray-50">
+          {/* Hero Section */}
+          <div className="relative h-96 bg-cover bg-center" 
+               style={{ backgroundImage: "url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&h=600&fit=crop')" }}>
+            <div className="absolute inset-0 bg-black/50"></div>
+            <div className="relative z-10 h-full flex items-center justify-center text-center">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
+                  Discover Amazing Destinations
+                </h1>
+                <p className="text-xl text-white/90 max-w-2xl mx-auto">
+                  Explore the world's most beautiful places with our curated selection of destinations
+                </p>
+              </motion.div>
+            </div>
           </div>
-        </div>
 
-        {/* Destinations Grid */}
-        <div className="container mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {destinations.map((destination, index) => (
-              <DestinationCard key={destination.id} destination={destination} index={index} />
-            ))}
+          {/* Destinations Grid */}
+          <div className="container mx-auto px-6 py-20">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl font-bold text-gray-800 mb-4">
+                Popular Destinations
+              </h2>
+              <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                Handpicked destinations that offer unforgettable experiences
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {destinations.map((destination, index) => (
+                <DestinationCard key={destination.id} destination={destination} index={index} />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-      <Footer />
-    </PageTransition>
+      </PageTransition>
+    </>
   );
 }

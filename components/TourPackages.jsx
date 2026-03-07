@@ -2,8 +2,26 @@
 
 import { motion } from 'framer-motion';
 import { Calendar, Users, MapPin, Clock, Star, Zap } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function TourPackages() {
+  const packageImages = [
+    "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop",
+    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop",
+    "https://images.unsplash.com/photo-1469474968028-566101f77c9c?w=1920&h=1080&fit=crop",
+    "https://images.unsplash.com/photo-1513475382585-d35e4d032b48?w=1920&h=1080&fit=crop"
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % packageImages.length);
+    }, 4000); // Change image every 4 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   const packages = [
     {
       id: 1,
@@ -145,11 +163,14 @@ export default function TourPackages() {
 
   return (
     <section className="py-20 relative overflow-hidden">
-      {/* Nature Background */}
-      <div className="absolute inset-0">
-        <div className="w-full h-full bg-cover bg-center bg-no-repeat" 
+      {/* Hero Slider Background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000" 
              style={{
-               backgroundImage: "url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop')"
+               backgroundImage: `url('${packageImages[currentImageIndex]}')`,
+               backgroundSize: 'cover',
+               backgroundPosition: 'center',
+               backgroundRepeat: 'no-repeat'
              }}>
         </div>
       </div>
@@ -161,10 +182,10 @@ export default function TourPackages() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Featured Tour Packages
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-white/90 max-w-2xl mx-auto">
             Choose from our carefully curated tour packages for the perfect vacation
           </p>
         </motion.div>
@@ -209,7 +230,7 @@ export default function TourPackages() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ scale: 1.05, y: -5 }}
-              className="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all border border-gray-100"
+              className="text-center p-6 bg-white/90 backdrop-blur-sm rounded-xl shadow-lg hover:shadow-2xl transition-all border border-gray-100"
             >
               <feature.icon className="w-12 h-12 text-black mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">{feature.title}</h3>

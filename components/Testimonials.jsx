@@ -101,15 +101,8 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="py-20 relative overflow-hidden">
-      {/* Hiking Background */}
-      <div className="absolute inset-0">
-        <div className="w-full h-full bg-cover bg-center bg-no-repeat" 
-             style={{
-               backgroundImage: "url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1920&h=1080&fit=crop')"
-             }}>
-        </div>
-      </div>
+    <section className="py-20 relative overflow-hidden bg-white">
+      {/* No Background - White Section */}
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
